@@ -1,0 +1,64 @@
+{% extends 'sales_base.html' %}
+
+{% load static %}
+
+
+{% block content %}
+<center>
+
+
+    {% if request.user.is_authenticated %}
+        <br><br>
+        <p>Username: {{ request.user.username }}</p>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <br><br>
+
+
+            <div class="mb-3">
+                <label class="form-label">Item name</label>
+                <input type="text" class="form-control" id="selling_item_name" name="selling_item_name">
+                <div id="selling_item_name" class="form-text">Please enter the name of the Item</div>
+            </div>
+
+            <br><br>
+
+            <div class="mb-3">
+                <label class="form-label">Price</label>
+                <input type="number" class="form-control" id="selling_item_price" name="selling_item_price">
+                <div id="selling_item_price" class="form-text">Enter the price of the item</div>
+
+            </div>
+
+            <br><br>
+
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <input type="text" class="form-control" id="selling_item_description" name="selling_item_description">
+                <div id="selling_item_description" class="form-text">Enter a short description</div>
+
+            </div>
+
+            <br><br>
+
+            <label for="selling_item_image" class="form-label">Image</label>
+            <input type="file" class="form-control" id="selling_item_image" name="selling_item_image" accept="image/*">
+            <div id="selling_item_image" class="form-text">Upload a photo of the item</div>
+
+            <br><br>
+            
+            <button type="submit" class="btn-solid theme-primary">Post</button>
+            <p><small>Post the item on the site for other people to view</small></p>
+
+            <br><br><br><br><br><br>
+        </form>
+    {% else %}
+        <p>Please log in to view your details.</p>
+    {% endif %}
+
+
+
+</center>
+{% endblock %}

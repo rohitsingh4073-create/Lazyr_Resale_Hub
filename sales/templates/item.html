@@ -1,0 +1,38 @@
+{% extends 'sales_base.html' %}
+
+{% load static %}
+
+
+{% block content %}
+    <center>
+
+        <br><br>
+        <div class="card card-row" style="max-width: 540px;">
+            {% if item_object.image %}
+                <img src="{{ item_object.image.url }}" class="card-img-start" >
+            {% else %}
+                <img src="https://dummyimage.com/900x400/dee2e6/6c757d.jpg" class="card-img-start">
+            {% endif %}
+            <div class="card-body">
+                <h4 class="card-title">{{ item_object.item_name }}</h4>
+                {% if item_object.description %}
+                    <p class="card-text">{{ item_object.description }}</p>
+                {% endif %}
+                <p class="card-text">Price: ₹{{ item_object.price }}</p>
+                <p class="card-text">Seller: {{ item_object.seller_name }}</p>
+            </div>
+        </div>
+        <br><br>
+
+    </center>
+
+
+
+
+
+    <!-- Comments: -->
+    {# <img src="{{ item_object.image.url }}" >  #} 
+    {# {{ item_object.description }} #}
+    
+
+{% endblock %}

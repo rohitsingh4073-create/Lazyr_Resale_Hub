@@ -1,0 +1,53 @@
+{% extends 'sales_base.html' %}
+
+
+{% load static %}
+
+
+{% block content %}
+
+
+
+
+    <h1>My Profile</h1>
+    <p>Username: {{ current_user.username }}</p>
+
+    <h2>My Listed Items</h2>
+    <ul>
+    {% for item in user_items %}
+
+        <div class="col-md-4 mb-5">
+            <div class="card h-100">
+
+                {% if item.image %}
+                    <img src="{{ item.image.url }}" class="card-img-top">
+                {% else %}
+                    <img src="https://dummyimage.com/900x400/dee2e6/6c757d.jpg" class="card-img-top">
+                {% endif %}
+                <div class="card-body">
+                    <h2 class="card-title">{{ item.item_name }}</h2>
+
+                    <p class="card-text">
+                        {% if item.description %}
+                            {{ item.description }}
+                        {% endif %}
+                    </p>
+
+                    <p>Price: ₹{{ item.price }}</p>
+                </div>
+
+                <div class="card-footer">
+                    <a class="btn btn-primary btn-sm" href="{% url 'item' item.id %}">More Info</a>
+                </div>
+
+            </div>
+        </div>
+        
+    {% empty %}
+        <li>You have not posted any items yet.</li>
+    {% endfor %}
+    </ul>
+
+
+
+{% endblock %}

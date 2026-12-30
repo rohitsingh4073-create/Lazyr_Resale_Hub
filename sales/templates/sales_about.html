@@ -1,0 +1,212 @@
+{% extends 'sales_base.html' %}
+
+{% load static %}
+
+
+{% block content %}
+
+
+
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .about-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 40px 25px;
+            background: #ffffff;
+            border-radius: 12px;
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .about-header h1 {
+            font-size: 36px;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .about-header h2 {
+            font-size: 20px;
+            color: #16865b;
+            font-weight: 500;
+        }
+
+        .about-section {
+            margin-bottom: 30px;
+        }
+
+        .about-section h2 {
+            font-size: 24px;
+            color: #16865b;
+            margin-bottom: 12px;
+        }
+
+        .about-section p {
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .about-section ul {
+            padding-left: 25px;
+        }
+
+        .about-section li {
+            margin-bottom: 10px;
+        }
+
+        .tagline {
+            text-align: center;
+            background: #e9f7f0;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 35px;
+        }
+
+        .tagline h2 {
+            color: #16865b;
+            font-size: 22px;
+        }
+
+        @media (max-width: 600px) {
+            .about-container {
+                margin: 20px 12px;
+                padding: 25px 18px;
+            }
+
+            .about-header h1 {
+                font-size: 28px;
+            }
+
+            .about-header h2 {
+                font-size: 17px;
+            }
+        }
+    </style>
+
+
+    <body>
+
+        <div class="about-container">
+
+            <header class="about-header">
+                <h1>About Us</h1>
+                <h2>Making Student Life More Affordable, One Reuse at a Time.</h2>
+            </header>
+
+            <section class="about-section">
+                <p>
+                    Welcome to Lazyr – a
+                    student-focused marketplace built to make buying and
+                    selling pre-owned academic and everyday essentials easier,
+                    more affordable, and more sustainable.
+                </p>
+
+                <p>
+                    We understand that student life comes with plenty of
+                    expenses. From textbooks and handwritten notes to lab
+                    coats, protective eyewear, gloves, and other academic
+                    essentials, students often spend a lot on items they may
+                    only need for a semester or two.
+                </p>
+
+                <p>
+                    That's where we come in!
+                </p>
+
+                <p>
+                    Our platform gives students a simple and convenient way
+                    to buy and sell second-hand items within the student
+                    community. Instead of letting useful things sit unused,
+                    students can pass them on to someone who needs them.
+                </p>
+            </section>
+
+            <section class="about-section">
+                <h2>What We Aim to Do</h2>
+
+                <ul>
+                    <li>
+                        <strong>Save Money:</strong>
+                        Help students find useful items at more affordable prices.
+                    </li>
+
+                    <li>
+                        <strong>Promote Reuse:</strong>
+                        Give pre-owned items a second life and reduce unnecessary waste.
+                    </li>
+
+                    <li>
+                        <strong>Connect Students:</strong>
+                        Create a community where students can easily buy,
+                        sell, and exchange essentials.
+                    </li>
+
+                    <li>
+                        <strong>Make Things Convenient:</strong>
+                        Provide one place to find academic materials and
+                        everyday student necessities.
+                    </li>
+                </ul>
+            </section>
+
+            <section class="about-section">
+                <h2>What Can You Buy or Sell?</h2>
+
+                <p>
+                    From academic resources to practical essentials,
+                    our marketplace is designed around student needs.
+                </p>
+
+                <ul>
+                    <li>📚 Second-hand textbooks and reference books</li>
+                    <li>📝 Class notes, study materials, and guides</li>
+                    <li>🥼 Lab coats and laboratory essentials</li>
+                    <li>🥽 Protective eyewear and safety equipment</li>
+                    <li>🧤 Gloves and other practical supplies</li>
+                    <li>🎒 Stationery and miscellaneous student items</li>
+                </ul>
+            </section>
+
+            <section class="about-section">
+                <h2>Our Vision</h2>
+
+                <p>
+                    We envision a student community where affordability
+                    meets sustainability. A place where one student's
+                    unused item becomes another student's valuable resource.
+                </p>
+
+                <p>
+                    Because not everything needs to be bought new.
+                    Sometimes, it just needs a new owner.
+                </p>
+            </section>
+
+            <div class="tagline">
+                <h2>Buy Smart. Sell Easy. Reuse More.</h2>
+                <p>Welcome to a smarter way of student living!</p>
+            </div>
+
+        </div>
+
+    </body>
+
+
+{% endblock %}

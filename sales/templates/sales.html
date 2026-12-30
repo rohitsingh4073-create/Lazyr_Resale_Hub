@@ -1,0 +1,82 @@
+{% extends 'sales_base.html' %}
+
+
+
+
+
+{% block content %}
+    <!-- Page Content -->
+    <div class="container px-4 px-lg-5">
+
+        <!-- Heading Row -->
+        <div class="row gx-4 gx-lg-5 align-items-center my-5">
+
+            <div class="col-lg-7">
+                <img class="img-fluid rounded mb-4 mb-lg-0"
+                    src="https://dummyimage.com/900x400/dee2e6/6c757d.jpg"
+                    alt="...">
+            </div>
+
+            <div class="col-lg-5">
+                <h1 class="font-weight-light">Buy Smart. Sell Easy. Reuse More</h1>
+
+                <p>
+                   A student-focused marketplace to buy and sell items at affordable prices.
+                   From second hand textbooks and self made notes to lab coats and bicycles, find everything you need in one place.
+                   Save money, reduce waste, and give useful items a second life! 
+                </p>
+
+                <a class="btn btn-primary" href="{% url 'sell_item' %}">Sell an item</a>
+            </div>
+
+        </div>
+
+        <!-- Call to Action -->
+        <div class="card text-white bg-secondary my-5 py-4 text-center">
+            <div class="card-body">
+                <p class="text-white m-0">
+                    Connecting Students, Making Education More Affordable
+                </p>
+            </div>
+        </div>
+
+        <!-- Content Row -->
+        <div class="row gx-4 gx-lg-5">
+
+
+            <!-- Card Two -->
+            {% for item in item_objects %}
+                {% if item.status in unsold_statuses %}
+                    <div class="col-md-4 mb-5">
+                        <div class="card h-100">
+
+                            {% if item.image %}
+                                <img src="{{ item.image.url }}" class="card-img-top">
+                            {% else %}
+                                <img src="https://dummyimage.com/900x400/dee2e6/6c757d.jpg" class="card-img-top">
+                            {% endif %}
+                            <div class="card-body">
+                                <h2 class="card-title">{{ item.item_name }}</h2>
+
+                                <p class="card-text">
+                                    {% if item.description %}
+                                        {{ item.description }}
+                                    {% endif %}
+                                </p>
+
+                                <p>Price: ₹{{ item.price }}</p>
+                            </div>
+
+                            <div class="card-footer">
+                                <a class="btn btn-primary btn-sm" href="{% url 'item' item.id %}">More Info</a>
+                            </div>
+
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+        </div>
+    </div>
+
+{% endblock %}
