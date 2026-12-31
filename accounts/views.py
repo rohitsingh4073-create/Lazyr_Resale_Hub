@@ -4,24 +4,44 @@ from django.contrib import messages
 from django.contrib.auth.forms import UserCreationForm
 from .forms import RegisterUserForm
 from sales.models import Member
+import logging
+
+
+logger = logging.getLogger(__name__)
 
 
 
 # Create your views here.
 def login_user(request):
-    if (request.method == "POST"):
-        username = request.POST["username"]
-        password = request.POST["password"]
-        user = authenticate(request, username=username, password=password)
-        if user is not None:
-            login(request, user)
-            return redirect('sales')
-        else:
-            # Return an 'invalid login' error message.
-            messages.success(request, ("There was an error logging in. Try again."))
+    if request.method == "POST":
+        try:
+            username = request.POST.get("username")
+            password = request.POST.get("password")
+
+            logger.error("LOGIN DEBUG: Step 1 - POST received")
+
+            user = authenticate(
+                request,
+                username=username,
+                password=password
+            )
+
+            logger.error("LOGIN DEBUG: Step 2 - Authentication completed")
+
+            if user is not None:
+                login(request, user)
+                logger.error("LOGIN DEBUG: Step 3 - Login completed")
+                return redirect('sales')
+
+            logger.error("LOGIN DEBUG: Invalid credentials")
+            messages.error(request, "Invalid credentials")
             return redirect('login')
-    else:
-        return render(request, 'login.html', {})
+
+        except Exception:
+            logger.exception("LOGIN DEBUG: Exception occurred")
+            raise
+
+    return render(request, 'login.html', {})
 
 def logout_user(request):
     logout(request)
